@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}How Consignment Works | TopClosetVault{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4 text-center">How Consignment Works</h1>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card card-luxury p-4 h-100">
+                <h5 class="fw-bold">1. Submit Your Item</h5>
+                <p class="text-muted small mb-0">Share photos, brand details, and condition notes through our consignment enquiry form.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-luxury p-4 h-100">
+                <h5 class="fw-bold">2. Authentication & Valuation</h5>
+                <p class="text-muted small mb-0">Our specialists verify authenticity and agree on a competitive listing price with you.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-luxury p-4 h-100">
+                <h5 class="fw-bold">3. List, Sell & Get Paid</h5>
+                <p class="text-muted small mb-0">We handle photography, insured shipping, and send your payout once the order is delivered.</p>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-5">
+        <a href="{% url 'contact' %}" class="btn btn-gold btn-lg">Submit a Consignment Enquiry</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Sign In | TopClosetVault{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <!-- Left Visual Editorial Panel -->
+                    <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-between p-5 text-white position-relative"
+     style="background: linear-gradient(180deg, rgba(28, 25, 23, 0.22) 0%, rgba(28, 25, 23, 0.80) 100%),
+            url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat; min-height: 580px;">
+                        <div>
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-semibold">
+                                <i class="bi bi-shield-check me-1"></i> Authenticated Luxury
+                            </span>
+                        </div>
+                        <div>
+                            <h2 class="fw-bold display-6 mb-3">Timeless pieces, verified for you.</h2>
+                            <p class="text-light opacity-75 mb-4">
+                                Sign in to manage your curated closet, track insured deliveries, and monitor consignment payouts.
+                            </p>
+                            <div class="d-flex gap-4 small text-light opacity-75 border-top border-secondary pt-3">
+                                <span><i class="bi bi-patch-check me-1 text-warning"></i> Multi-Point Check</span>
+                                <span><i class="bi bi-box-seam me-1 text-warning"></i> Insured Shipping</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Panel -->
+                    <div class="col-lg-6 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <div class="mb-4">
+                            <p class="text-uppercase small fw-semibold mb-1" style="color: var(--tcv-gold); letter-spacing: 1px;">Welcome Back</p>
+                            <h2 class="fw-bold mb-1">Sign In to Your Vault</h2>
+                            <p class="text-muted small mb-0">Enter your credentials to continue</p>
+                        </div>
+
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="login_email" class="form-label small fw-semibold">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 text-muted">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+                                    <input type="email" id="login_email" name="email" class="form-control bg-light border-start-0 ps-0 py-2" placeholder="you@example.com" required>
+                                </div>
+                            </div>
+
+                            <!-- Password with toggle -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="login_password" class="form-label small fw-semibold mb-0">Password</label>
+                                    <a href="#" class="small text-decoration-none fw-medium" style="color: var(--tcv-gold);">Forgot password?</a>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 text-muted">
+                                        <i class="bi bi-lock"></i>
+                                    </span>
+                                    <input type="password" id="login_password" name="password" class="form-control bg-light border-start-0 border-end-0 ps-0 py-2" placeholder="Enter your password" required>
+                                    <button class="btn btn-light border border-start-0 text-muted" type="button" onclick="togglePassword('login_password', this)">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label small text-muted" for="remember">Keep me signed in</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-gold w-100 rounded-pill py-2 fw-semibold shadow-sm">
+                                Sign In <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </form>
+
+                        <div class="text-center my-4 position-relative">
+                            <hr class="m-0">
+                            <span class="bg-white px-3 small text-muted position-absolute top-50 start-50 translate-middle">OR</span>
+                        </div>
+
+                        <p class="text-center small text-muted mb-0">
+                            New to TopClosetVault?
+                            <a href="{% url 'register' %}" class="fw-semibold text-decoration-none" style="color: var(--tcv-gold);">Create an account</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('bi-eye', 'bi-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.replace('bi-eye-slash', 'bi-eye');
+    }
+}
+</script>
+{% endblock %}

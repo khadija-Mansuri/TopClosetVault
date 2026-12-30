@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}About Us | TopClosetVault{% endblock %}
+
+{% block content %}
+<!-- Hero Header -->
+<section class="hero-section text-center py-5">
+    <div class="container py-4">
+        <p class="text-uppercase small fw-semibold text-warning mb-2">Our Story & Standards</p>
+        <h1 class="display-5 fw-bold mb-3">Where Pre-Owned Luxury Meets Trust</h1>
+        <p class="lead mx-auto mb-0" style="max-width: 680px;">
+            TopClosetVault connects discerning buyers and consignors through expert authentication, transparent valuation, and curated luxury fashion.
+        </p>
+    </div>
+</section>
+
+<!-- Mission & Story Section -->
+<section class="container py-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <img
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
+                alt="Curated luxury fashion at TopClosetVault"
+                class="img-fluid rounded-4 shadow-sm w-100"
+                style="object-fit: cover; max-height: 440px;"
+            >
+        </div>
+        <div class="col-lg-6">
+            <p class="text-uppercase small fw-semibold mb-2" style="color: var(--tcv-gold);">Who We Are</p>
+            <h2 class="fw-bold mb-3">Building a Safer Marketplace for Designer Fashion</h2>
+            <p class="text-muted mb-3">
+                Buying or selling pre-owned luxury online shouldn't feel uncertain. TopClosetVault was built to give every handbag, watch, and designer piece a verified second life—without compromising on authenticity or presentation.
+            </p>
+            <p class="text-muted mb-4">
+                Every item submitted to our vault goes through a careful multi-point inspection, serial-number verification, and fair market valuation before it ever reaches the storefront.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{% url 'consignment_guide' %}" class="btn btn-gold px-4">How Consignment Works</a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-dark px-4">Get in Touch</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Stats Strip -->
+<section class="bg-white border-top border-bottom py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3">
+                <h3 class="fw-bold mb-1" style="color: var(--tcv-gold);">Multi-Point</h3>
+                <p class="text-muted small mb-0">Authenticity Inspection</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h3 class="fw-bold mb-1" style="color: var(--tcv-gold);">Transparent</h3>
+                <p class="text-muted small mb-0">Market-Based Valuation</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h3 class="fw-bold mb-1" style="color: var(--tcv-gold);">Insured</h3>
+                <p class="text-muted small mb-0">End-to-End Shipping</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <h3 class="fw-bold mb-1" style="color: var(--tcv-gold);">Curated</h3>
+                <p class="text-muted small mb-0">Designer Inventory</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Pillars -->
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <p class="text-uppercase small fw-semibold mb-1" style="color: var(--tcv-gold);">Why Choose Us</p>
+        <h2 class="fw-bold">The TopClosetVault Standard</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card card-luxury h-100 p-4">
+                <div class="card-body p-0">
+                    <span class="badge bg-dark mb-3">01</span>
+                    <h5 class="fw-bold mb-2">Verified Authenticity</h5>
+                    <p class="text-muted small mb-0">
+                        Specialists inspect stitching, hardware, serial codes, materials, and brand markers before any item is approved for listing.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-luxury h-100 p-4">
+                <div class="card-body p-0">
+                    <span class="badge bg-dark mb-3">02</span>
+                    <h5 class="fw-bold mb-2">Fair Valuation</h5>
+                    <p class="text-muted small mb-0">
+                        We benchmark condition, rarity, and current resale demand so buyers pay fairly and consignors receive competitive payouts.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-luxury h-100 p-4">
+                <div class="card-body p-0">
+                    <span class="badge bg-dark mb-3">03</span>
+                    <h5 class="fw-bold mb-2">Seamless Consignment</h5>
+                    <p class="text-muted small mb-0">
+                        From item submission to studio photography, buyer support, and insured delivery, our team handles the entire selling journey.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--&lt;!&ndash; Bottom Call to Action &ndash;&gt;-->
+<!--<section class="py-5" style="background-color: var(&#45;&#45;tcv-dark); color: #fff;">-->
+<!--    <div class="container text-center py-2">-->
+<!--        <h2 class="fw-bold mb-3">Ready to Explore or Consign?</h2>-->
+<!--        <p class="text-light opacity-75 mx-auto mb-4" style="max-width: 580px;">-->
+<!--            Discover authenticated luxury pieces or turn items in your closet into value with our guided consignment process.-->
+<!--        </p>-->
+<!--        <div class="d-flex justify-content-center gap-3 flex-wrap">-->
+<!--            <a href="{% url 'home' %}#featured" class="btn btn-gold btn-lg px-4">Browse Collection</a>-->
+<!--            <a href="{% url 'consignment_guide' %}" class="btn btn-outline-light btn-lg px-4">Start Consigning</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+{% endblock %}

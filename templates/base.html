@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TopClosetVault | Authenticated Pre-Owned Luxury{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<!-- Top Announcement Bar -->
+<div class="tcv-topbar text-center py-1 px-3 small">
+    <span><i class="bi bi-shield-check me-1 text-warning"></i> 100% Authenticated Pre-Owned Luxury  |  Insured Shipping Across India</span>
+</div>
+
+<!-- Luxury Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top tcv-navbar">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold fs-4 tracking-wide" href="{% url 'home' %}">
+            TopCloset<span style="color: var(--tcv-gold);">Vault</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <!-- Center Links -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link tcv-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link tcv-nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link tcv-nav-link {% if request.resolver_match.url_name == 'consignment_guide' %}active{% endif %}" href="{% url 'consignment_guide' %}">Consignment</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link tcv-nav-link {% if request.resolver_match.url_name == 'support' %}active{% endif %}" href="{% url 'support' %}">Support</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link tcv-nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+                </li>
+            </ul>
+
+            <!-- Right: Pill Search + Actions -->
+            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+                <form class="tcv-search position-relative" action="{% url 'home' %}" method="get" role="search">
+                    <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted small"></i>
+                    <input class="form-control form-control-sm rounded-pill ps-5 pe-3" type="search" name="q" placeholder="Search brands..." aria-label="Search">
+                </form>
+
+                <div class="d-flex gap-2 justify-content-lg-end">
+                  <a href="{% url 'login' %}" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                        <i class="bi bi-person me-1"></i>Login
+                    </a>
+                    <a href="#" class="btn btn-gold btn-sm rounded-pill px-3 position-relative">
+                        <i class="bi bi-bag me-1"></i>Cart
+                        <span class="badge bg-dark text-white rounded-pill ms-1">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <!-- Navbar -->
+
+
+    <!-- Main Content Area -->
+    <main class="flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold">TopClosetVault</h5>
+                    <p class="small mb-0">Authenticated pre-owned designer fashion with expert valuation and insured delivery.</p>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="text-white">Quick Links</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="{% url 'consignment_guide' %}">How Consignment Works</a></li>
+                        <li><a href="{% url 'support' %}">Customer Support</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="text-white">Contact</h6>
+                    <p class="small mb-1">Email: support@topclosetvault.com</p>
+                    <p class="small mb-0">Mon–Sat, 10:00 AM – 7:00 PM IST</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center small mb-0">© 2026 TopClosetVault. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
