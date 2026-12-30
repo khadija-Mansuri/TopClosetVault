@@ -6,7 +6,8 @@ A luxury pre-owned fashion storefront and consignment platform built with Django
 GitHub Repository: https://github.com/khadija-Mansuri/TopClosetVault
 
 ### Step 1 – Project Initialization & App Structure
-Initialized the `TopClosetVault` Django project with modular apps (`core`, `accounts`, `catalog`, `cart`, `orders`, `consignments`, `shipping`). *(Note: `authenticity` and `valuation` can be grouped into `consignments` to keep the structure focused and reduce boilerplate.)*
+### Step 1 – Project Initialization & App Structure
+Initialized the `TopClosetVault` Django project with 7 focused apps (`core`, `accounts`, `catalog`, `cart`, `orders`, `consignments`, `shipping`). Removed the empty `authenticity` and `valuation` boilerplate apps and grouped their planned functionality into the single `consignments` app as suggested in the Week 1 review.
 
 ### Step 2 – Environment Setup & Configuration
 - Created and activated a Python virtual environment (`venv`).
